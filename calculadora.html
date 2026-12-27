@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de retiro, Finanzas con Criterio</title>
+<meta name="description" content="Estima cuánto dinero necesitas para retirarte y cuánto tendrías que ahorrar cada mes. Con un ejemplo que puedes cambiar por tus datos.">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="canonical" href="https://finanzasconcriterio.github.io/calculadora.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Finanzas con Criterio"><meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Calculadora de retiro, Finanzas con Criterio"><meta property="og:description" content="Estima cuánto dinero necesitas para retirarte y cuánto tendrías que ahorrar cada mes. Con un ejemplo que puedes cambiar por tus datos."><meta property="og:url" content="https://finanzasconcriterio.github.io/calculadora.html">
+<meta property="og:image" content="https://finanzasconcriterio.github.io/compartir.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Finanzas claras para que decidas con criterio. Javier Caro">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Onest;src:url(onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Caveat;src:url(caveat.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--noche:#142a6b;--azul:#2450d8;--cielo:#a9c1ff;--coral:#ff7a59;--teja:#b63a1c;--durazno:#ffebe2;--tinta:#141b36;--gris:#565e7c;--linea:#d9deee}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--tinta);font:400 17px/1.6 Onest,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-underline-offset:.22em}img{display:block;width:100%;height:auto}
+.salto{position:absolute;left:-999px;top:8px;z-index:9;background:#fff;padding:12px 18px;border-radius:8px;font-weight:600}.salto:focus{left:12px}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--teja);outline-offset:4px;border-radius:4px}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.028em}h2{font-size:clamp(1.9rem,3.5vw,2.8rem);line-height:1.1;font-weight:700}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}.sec{padding-block:clamp(64px,8.5vw,116px)}
+.lk{display:inline-block;font-weight:600;color:var(--azul);padding-block:9px}.tab :focus-visible,.top nav :focus-visible,.top .marca:focus-visible,.cabeza :focus-visible,.fin :focus-visible{outline-color:var(--coral)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><noscript><style>#menu{display:none!important}#nav{display:flex!important;flex-wrap:wrap;position:static!important}</style></noscript></head><body>
+<style>
+.top{background:var(--noche);color:#fff}.top .w{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:20px;position:relative}
+.marca{font-weight:750;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none;padding-block:9px}
+#nav{display:flex;gap:24px;font-size:1rem}#nav a{text-decoration:none;padding-block:10px;white-space:nowrap}#nav a:hover,#nav [aria-current]{text-decoration:underline}
+#menu{display:none;font:600 1rem Onest,Arial,sans-serif;color:var(--noche);background:#fff;border:0;border-radius:8px;min-height:44px;padding:0 16px}
+.cabeza{background:var(--noche);color:#fff}.cabeza .w{padding-block:44px 60px}h1{font-size:clamp(2.4rem,4.6vw,3.9rem);line-height:1.05;font-weight:750;letter-spacing:-.04em;max-width:14em}
+.cabeza p{margin-top:18px;max-width:38em;color:#d9e3ff}.ir{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.ir a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1.5px solid var(--cielo);border-radius:10px;text-decoration:none;font-weight:600}.ir a:hover{background:#fff;color:var(--noche)}
+.fin{background:var(--noche);color:#fff}.fin .w{padding-block:44px;display:grid;gap:8px}
+@media(max-width:1000px){#menu{display:block}#nav{display:none;position:absolute;z-index:5;top:100%;right:0;left:0;background:#fff;color:var(--tinta);flex-direction:column;gap:0;padding:8px 20px;border-radius:10px;box-shadow:0 16px 40px #0a153a40}#nav.abierto{display:flex}#nav a{padding-block:13px}}
+/* calculadora */
+:root{--fondo:#eef2fd;--papel:#fff;--tenue:var(--gris);--acento:var(--azul);--s1:var(--azul);--ok:#15703a;--ok-fondo:#edf7f0;--alerta:var(--teja);--alerta-fondo:#fff3ee;--dest:#fff;--dest-linea:#b9c3e2;--zona:#eef2fd;--serif:Onest,Arial,sans-serif;--sans:Onest,Arial,sans-serif;--mono:Onest,Arial,sans-serif}
+
+/* Banda de encabezado a sangre, resultado en tarjeta ancha, luego dos columnas
+   (formulario a la izquierda, gráfico a la derecha) que se apilan bajo 900px. */
+
+
+.ancho{width:100%;max-width:1120px;margin-inline:auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.cifra{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- encabezado ---------- */
+
+
+
+
+
+/* ---------- resultado ---------- */
+main{padding-block:1.6rem 2.6rem;display:block}
+.tarjeta{background:var(--papel);border:1px solid var(--linea);border-radius:10px}
+.resultado{padding:1.4rem 1.5rem 1.5rem;margin-bottom:1.5rem}
+.rotulo{font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--tenue);font-weight:600}
+.titular{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem 1.2rem;margin-top:.45rem}
+.titular .n{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(1.9rem,5.6vw,3rem);
+  font-weight:500;letter-spacing:-.02em;line-height:1.05;color:var(--acento)}
+.titular .sub{color:var(--tenue);font-size:.95rem}
+.titular .sub b{font-family:var(--mono);font-weight:500;color:var(--tinta)}
+.matiz{margin:.7rem 0 0;font-size:.82rem;color:var(--tenue);max-width:72ch}
+.secundarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;
+  background:var(--linea);border:1px solid var(--linea);border-radius:8px;overflow:hidden;margin-top:1.25rem}
+.secundarios div{background:var(--papel);padding:.8rem .9rem}
+.secundarios .k{font-size:.78rem;color:var(--tenue);display:block;min-height:2.3em}
+.secundarios .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:1.12rem;font-weight:500;margin-top:.25rem;display:block}
+.secundarios .v.texto{font-family:var(--sans);font-size:.92rem;line-height:1.35}
+.estado{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1.1rem;padding:.75rem .9rem;
+  border-radius:8px;border-left:3px solid var(--ok);background:var(--ok-fondo);font-size:.95rem}
+.estado.ajuste{border-left-color:var(--alerta);background:var(--alerta-fondo)}
+.estado .txt{flex:1 1 15rem;min-width:0}
+.estado b{font-family:var(--mono);font-weight:500}
+button.calibrar{font:inherit;font-size:.85rem;font-weight:600;padding:.4rem .8rem;border-radius:6px;
+  border:1px solid var(--acento);background:transparent;color:var(--acento);cursor:pointer;white-space:nowrap}
+button.calibrar:hover{background:var(--acento);color:var(--papel)}
+
+/* ---------- aviso de validación ---------- */
+.aviso{margin-bottom:1.5rem;padding:.85rem 1rem;border-radius:8px;border-left:3px solid var(--alerta);
+  background:var(--alerta-fondo);color:var(--alerta);font-weight:500}
+
+/* ---------- columnas ---------- */
+.columnas{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,1fr);gap:1.5rem;align-items:start}
+@media (max-width:900px){.columnas{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- formulario ---------- */
+.panel{padding:1.25rem 1.3rem 1.4rem}
+.panel h2{font-size:1.02rem;letter-spacing:.01em}
+.panel h2 + p{margin:.3rem 0 1.1rem;font-size:.84rem;color:var(--tenue)}
+fieldset{border:0;padding:0;margin:0}
+fieldset + fieldset{margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid var(--linea)}
+legend{font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--tenue);font-weight:600;padding:0}
+.campo{display:flex;align-items:center;gap:.75rem;margin-top:.7rem}
+.campo label{flex:1 1 auto;font-size:.88rem;min-width:0}
+.campo .nota{display:block;font-size:.76rem;color:var(--tenue)}
+input[type=text],input[type=number],input[type=email]{font:inherit;font-family:var(--mono);font-size:.9rem;
+  font-variant-numeric:tabular-nums;text-align:right;width:8.4rem;flex:0 0 auto;padding:.38rem .55rem;
+  border:1px solid var(--dest-linea);border-radius:6px;background:var(--dest);color:var(--tinta)}
+input[type=email]{text-align:left;width:100%;font-family:var(--sans)}
+input.corta{width:4.6rem}
+input:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.sub-campo{display:flex;align-items:center;gap:.5rem;margin-top:.45rem;padding-left:1rem;
+  border-left:2px solid var(--linea);font-size:.84rem;color:var(--tenue)}
+.sub-campo label{flex:1 1 auto}
+.tasa{margin-top:.95rem}
+.tasa .fila{display:flex;align-items:baseline;gap:.6rem}
+.tasa .fila label{flex:1 1 auto;font-size:.88rem}
+.tasa .val{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:500;font-size:.95rem;color:var(--acento)}
+input[type=range]{width:100%;margin:.35rem 0 0;accent-color:var(--acento);height:1.25rem}
+.fijo{display:flex;align-items:center;gap:.45rem;margin-top:.5rem;font-size:.8rem;color:var(--tenue)}
+.fijo input{width:auto;flex:0 0 auto;accent-color:var(--acento)}
+.reiniciar{margin-top:1.4rem;font:inherit;font-size:.84rem;padding:.45rem .9rem;border-radius:6px;
+  border:1px solid var(--linea);background:transparent;color:var(--tenue);cursor:pointer}
+.reiniciar:hover{color:var(--tinta);border-color:var(--tenue)}
+
+/* ---------- gráfico ---------- */
+.grafico{padding:1.25rem 1.3rem 1.4rem;position:relative}
+.grafico h2{font-size:1.02rem}
+.leyenda{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin-top:.55rem;font-size:.83rem;color:var(--tenue)}
+.leyenda span{display:inline-flex;align-items:center;gap:.4rem}
+.leyenda i{width:16px;height:0;border-top-width:2px;border-top-style:solid;display:inline-block}
+.lienzo{position:relative;margin-top:.8rem;overflow-x:auto;overflow-y:hidden}
+.lienzo svg{display:block;width:100%;min-width:30rem;height:auto;overflow:visible}
+.globo{position:absolute;pointer-events:none;background:var(--papel);border:1px solid var(--linea);
+  border-radius:7px;padding:.5rem .65rem;font-size:.8rem;box-shadow:0 6px 20px rgba(10,20,40,.13);
+  min-width:11rem;transform:translate(-50%,-115%);transition:opacity .08s}
+.globo .e{font-weight:600;margin-bottom:.3rem}
+.globo .r{display:flex;justify-content:space-between;gap:.9rem}
+.globo .r b{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:500}
+.lectura{margin-top:.9rem;font-size:.84rem;color:var(--tenue);max-width:64ch}
+details{margin-top:1rem;border-top:1px solid var(--linea);padding-top:.8rem}
+summary{cursor:pointer;font-size:.84rem;color:var(--tenue);font-weight:500}
+.tablawrap{overflow-x:auto;margin-top:.7rem}
+table{border-collapse:collapse;font-size:.82rem;width:100%;min-width:30rem}
+th,td{text-align:right;padding:.32rem .55rem;border-bottom:1px solid var(--linea);white-space:nowrap}
+th{font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tenue);font-weight:600}
+td{font-family:var(--mono);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+
+/* ---------- notas y captura ---------- */
+.cierre{margin-top:1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.5rem}
+.notas{padding:1.2rem 1.3rem;font-size:.85rem;color:var(--tenue)}
+.notas h3{font-size:.95rem;color:var(--tinta);margin-bottom:.5rem}
+.notas p{margin:0 0 .7rem}
+.notas p:last-child{margin-bottom:0}
+.notas b{color:var(--tinta);font-weight:600}
+.notas p.legal{margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--linea);font-size:.8rem}
+.captura{padding:1.2rem 1.3rem}
+.captura h3{font-size:.95rem;margin-bottom:.4rem}
+.captura p{margin:0 0 .9rem;font-size:.85rem;color:var(--tenue)}
+.captura .linea{display:flex;gap:.5rem;flex-wrap:wrap}
+.captura input{flex:1 1 11rem}
+.captura button{font:inherit;font-weight:600;font-size:.88rem;padding:.45rem 1rem;border-radius:6px;
+  border:1px solid var(--acento);background:var(--acento);color:#fff;cursor:pointer}
+.captura button[disabled]{opacity:.55;cursor:default}
+.captura .resp{margin:.7rem 0 0;font-size:.85rem}
+.captura .resp.ok{color:var(--ok)}
+.captura .resp.mal{color:var(--alerta)}
+
+
+button.ir{margin-top:.9rem;font:inherit;font-size:.9rem;font-weight:600;padding:.45rem .95rem;border-radius:6px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer}
+button.ir:hover{background:rgba(255,255,255,.12)}
+
+
+
+a.sus-hero{color:#fff;font-weight:600;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
+a.sus-hero:hover{opacity:.85}
+a.sus-btn{display:inline-block;margin-top:.3rem;font-weight:600;font-size:.88rem;padding:.5rem 1rem;border-radius:6px;background:var(--acento);color:#fff;text-decoration:none}
+a.sus-btn:hover{opacity:.9}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.2rem 2.2rem}
+.dos .bloque{display:flex;flex-direction:column;gap:.35rem}
+.dos .n{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(1.8rem,4.6vw,2.6rem);font-weight:500;letter-spacing:-.02em;line-height:1.05;color:var(--acento)}
+.dos .sub{color:var(--tenue);font-size:.92rem}
+.dos .sub b{font-family:var(--mono);font-weight:500;color:var(--tinta)}
+.estado strong{font-family:var(--sans);font-weight:700}
+.estado ul.salidas{margin:.35rem 0 0;padding-left:1.15rem}
+.estado ul.salidas li{margin:.15rem 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+body{background:#fff}.zona-calc{background:var(--fondo)}main.ancho{max-width:none;width:min(1200px,100% - 40px);padding:44px 0 64px}
+.cabeza .w{padding-block:36px 44px}.cabeza .btn{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border:0;border-radius:10px;background:#fff;color:var(--noche);font:650 1.08rem Onest,Arial,sans-serif;cursor:pointer}.cabeza .btn:hover{background:var(--cielo)}.acc{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:26px}
+.rotulo,legend,th{text-transform:none;letter-spacing:0;font-size:1rem}th{font-size:.92rem}
+.titular .n,.dos .n{font-weight:700;letter-spacing:-.035em;font-size:clamp(2rem,4.4vw,3rem)}.dos .sub b,.estado b,.secundarios .v{font-weight:650}
+.tarjeta{border-radius:12px}.matiz,.secundarios .k,.campo .nota,.lectura,.notas,.notas p.legal,.panel h2+p,summary,.fijo,.leyenda{font-size:.95rem}.campo label,.tasa .fila label{font-size:1rem}
+.panel h2,.grafico h2,.notas h3{font-size:1.25rem;font-weight:650}input[type=text],input[type=number]{font-size:16px;min-height:44px;width:9.2rem}input.corta{width:5.2rem}input[type=range]{height:44px;margin:0}
+button.calibrar,.reiniciar{min-height:44px;border-radius:8px;font-size:1rem}.nota-tasas{font-size:.95rem!important}.sus-btn{border-radius:8px!important}
+.columnas{grid-template-columns:minmax(0,25rem) minmax(0,1fr)}.grafico{position:sticky;top:20px}@media(max-width:900px){.columnas{grid-template-columns:minmax(0,1fr)}.grafico{position:relative;top:0}}.estado ul.salidas{list-style:disc}.nota-tasas{margin:14px 0 0;color:var(--gris)}fieldset+fieldset{padding-top:0;border-top:0}.notas .lk{font-size:1rem}.notas details p{margin-top:12px}summary{padding-block:10px}.fijo{min-height:44px}.fijo input{width:22px;height:22px}td,th{font-size:.95rem}.lienzo{overflow:visible}.lienzo svg{min-width:0;touch-action:pan-y}.tasa .val{flex:none}.leyenda i{flex:none}@media(max-width:480px){.campo{flex-wrap:wrap}.campo label{flex:1 1 100%}.campo input{width:100%!important;text-align:left}}
+</style>
+<a class="salto" href="#contenido">Ir al contenido</a><header class="top"><div class="w"><a class="marca" href="index.html">Finanzas con Criterio</a><button id="menu" aria-expanded="false" aria-controls="nav">Menú</button><nav id="nav" aria-label="Principal"><a href="index.html">Inicio</a><a href="calculadora.html" aria-current="page">Calculadora de retiro</a><a href="index.html#clases">Clase Dominical</a><a href="videos.html">Videos</a><a href="index.html#sobre-mi">Sobre mí</a><a href="index.html#contacto">Contacto</a></nav></div></header>
+<div class="cabeza" id="contenido"><div class="w"><h1>Calculadora de retiro</h1><p>Estima cuánto capital (el dinero total) necesitas para retirarte y cuánto ahorrar al mes para llegar. Abre con el ejemplo de Camila: cambia los datos por los tuyos y todo se recalcula mientras escribes. Lo que escribes no se guarda ni sale de tu equipo.</p>
+<div class="acc"><button class="btn" id="btn-ir" type="button">Probar con mis datos</button><a class="lk" style="color:#fff" href="https://criterioinversor.substack.com/p/cuanto-necesitas-para-retirarte" target="_blank" rel="noopener">Lee la clase completa y descarga el Excel</a></div></div></div>
+<div class="zona-calc"><main class="ancho">
+
+  <div id="aviso" class="aviso" hidden></div>
+
+  <section class="tarjeta resultado">
+    <div class="dos">
+      <div class="bloque">
+        <span class="rotulo">¿Cuánto capital necesitas al retirarte?</span>
+        <span class="n cifra" id="r-hoy">—</span>
+        <span class="sub">en dinero de hoy. Cuando te retires serán <b class="cifra" id="r-numero">—</b>, por la inflación</span>
+      </div>
+      <div class="bloque">
+        <span class="rotulo">¿Cuánto necesitas aportar al mes el primer año?</span>
+        <span class="n cifra" id="r-mensual">—</span>
+        <span class="sub">equivale a <b class="cifra" id="r-requerido">—</b> al año</span>
+      </div>
+    </div>
+    <p class="matiz">Es una estimación con supuestos fijos: el mismo rendimiento todos los años, una inflación conocida (el aumento general de los precios) y una edad final que eliges tú. No garantiza que el dinero te alcance.</p>
+    <div class="secundarios">
+      <div><span class="k">Lo que tendrías al retirarte, con tu ahorro actual y tu aporte</span><span class="v cifra" id="r-portafolio">—</span></div>
+      <div><span class="k">Edad desde la que el dinero no alcanza</span><span class="v cifra" id="r-agota">—</span></div>
+    </div>
+    <p class="matiz" style="margin-top:.7rem">El aporte es lo que ahorras cada mes. La cifra es la del <b>primer año</b>; después crece al ritmo que elijas más abajo.</p>
+    <div class="estado" id="estado">
+      <span class="txt" id="estado-txt">—</span>
+      <button class="calibrar" id="btn-calibrar" type="button" hidden>Probar este aporte</button>
+    </div>
+  </section>
+
+  <div class="columnas">
+
+    <section class="tarjeta panel">
+      <h2>Tus datos</h2>
+      <p>La página abre con el caso de Camila: 35 años, $100 millones ahorrados, y quiere que su portafolio (sus ahorros e inversiones) le pague $10 millones al mes desde los 60 hasta los 95, sin contar su pensión. Reemplázalo por tus cifras.</p>
+
+      <fieldset>
+        <legend>1. Datos personales</legend>
+        <div class="campo"><label for="edadActual">Edad actual</label><input class="corta" type="number" id="edadActual" min="0" max="120" step="1" value="35"></div>
+        <div class="campo"><label for="edadRetiro">Edad a la que te retiras</label><input class="corta" type="number" id="edadRetiro" min="0" max="120" step="1" value="60"></div>
+        <div class="campo"><label for="edadFin">Edad hasta la que quieres financiar el retiro <span class="nota" id="nota-edad">el último retiro se hace un año antes</span></label><input class="corta" type="number" id="edadFin" min="0" max="120" step="1" value="95"></div>
+        <div class="campo"><label for="gastos">Gastos de vida mensuales <span class="nota">a precios de hoy</span></label><input type="text" inputmode="numeric" id="gastos" value="10000000"></div>
+        <div class="campo"><label for="otras">Otros ingresos desde el retiro <span class="nota">al mes, en pesos de hoy y después de gastos, como arriendos. No incluyas la pensión: si la recibes, será un margen adicional.</span></label><input type="text" inputmode="numeric" id="otras" value="0"></div>
+        
+        <div class="campo"><label for="inicial">Lo que ya tienes ahorrado o invertido</label><input type="text" inputmode="numeric" id="inicial" value="100000000"></div>
+        <div class="campo"><label for="aporte">Lo que vas a ahorrar cada mes <span class="nota">el del primer año; después crece cada año</span></label><input type="text" inputmode="numeric" id="aporte" value="1500000"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Supuestos</legend>
+        <div class="tasa">
+          <div class="fila"><label for="inflacion">Inflación anual esperada</label><span class="val" id="v-inflacion">4,0%</span></div>
+          <input type="range" id="inflacion" min="0" max="15" step="0.1" value="4">
+        </div>
+        <div class="tasa">
+          <div class="fila"><label for="rendAcum">Rendimiento anual mientras ahorras</label><span class="val" id="v-rendAcum">10,0%</span></div>
+          <input type="range" id="rendAcum" min="-5" max="20" step="0.1" value="10">
+        </div>
+        <div class="tasa">
+          <div class="fila"><label for="rendRet">Rendimiento anual durante el retiro</label><span class="val" id="v-rendRet">7,0%</span></div>
+          <input type="range" id="rendRet" min="-5" max="20" step="0.1" value="7">
+        </div>
+        <div class="tasa">
+          <div class="fila"><label for="crecAporte">Crecimiento anual del aporte</label><span class="val" id="v-crecAporte">4,0%</span></div>
+          <input type="range" id="crecAporte" min="0" max="15" step="0.1" value="4">
+          <div class="fijo"><input type="checkbox" id="atar" checked><label for="atar">igual a la inflación</label></div>
+        </div>
+        <p class="nota-tasas">El <b>rendimiento</b> es lo que gana tu dinero en un año. Escríbelo <b>después de comisiones</b> y <b>sin restar la inflación</b>, porque la calculadora ya la tiene en cuenta. Por ejemplo, si esperas ganar 11% y tu fondo cobra 1%, escribe 10%. Son supuestos tuyos, no proyecciones de esta página.</p>
+        <button class="reiniciar" id="btn-reiniciar" type="button">Volver al ejemplo</button>
+      </fieldset>
+    </section>
+
+    <section class="tarjeta grafico">
+      <h2>Tu dinero, según tu edad</h2>
+      <div class="leyenda">
+        <span><i style="border-top-color:var(--s1)"></i>Saldo al final de cada año, en pesos de ese año. La zona sombreada es el retiro.</span>
+      </div>
+      <div class="lienzo" id="lienzo">
+        <svg id="svg" viewBox="0 0 760 380" role="img" aria-labelledby="svg-tit"><title id="svg-tit">Saldo del portafolio por edad</title></svg>
+        <div class="globo" id="globo" hidden></div>
+      </div>
+      <p class="lectura" id="lectura"></p>
+      <details>
+        <summary>Ver los datos del gráfico</summary>
+        <div class="tablawrap"><table id="tabla"><thead><tr><th>Edad</th><th>Fase</th><th>Aporte del año</th><th>Retiro del año</th><th>Saldo final</th></tr></thead><tbody></tbody></table></div>
+        <p class="lectura" style="margin-top:.6rem">Una fila cada cinco años, más el año del retiro, el último y, si lo hay, el primer año en que el portafolio no cubre todo el retiro.</p>
+      </details>
+    </section>
+  </div>
+
+  <div class="cierre">
+    <section class="tarjeta notas">
+      <h3>Qué tener en cuenta</h3>
+      <p><b>Los rendimientos reales cambian cada año.</b> La calculadora usa siempre el mismo. Si los años malos llegan al comienzo del retiro, el dinero puede acabarse antes, aunque el promedio sea igual.</p>
+      <p><b>No incluye</b> gastos extraordinarios de salud, impuestos ni tu pensión.</p>
+      <p><b>Prueba varios escenarios.</b> Cambia la inflación, el rendimiento o la edad final y observa cuánto se mueve el resultado. En el ejemplo de Camila, si el rendimiento mientras ahorra baja de 10% a 8%, el ahorro mensual que necesita sube de $3,58 a $5,01 millones.</p>
+      <p>Sirve para tener una idea del orden de magnitud, no para reemplazar un plan. Si la decisión es importante, consúltala con un asesor.</p>
+    </section>
+    <section class="tarjeta notas">
+      <h3>La clase y la plantilla en Excel</h3>
+      <p>En la Clase Dominical explico el ejercicio paso a paso, con el caso completo de Camila. Allí puedes descargar la plantilla en Excel, que muestra el cálculo año por año y qué pasa si vives más tiempo o cambian la inflación y el rendimiento.</p>
+      <a class="lk" href="https://criterioinversor.substack.com/p/cuanto-necesitas-para-retirarte" target="_blank" rel="noopener">Leer la clase completa</a>
+      <details><summary>Ver la nota técnica del cálculo</summary>
+      <p>El capital objetivo es el valor presente, a la fecha del retiro, de un gradiente geométrico creciente anticipado: retiros que crecen con la inflación, descontados al rendimiento del retiro. Los otros ingresos se restan del gasto desde el primer año de retiro.</p>
+      <p>El aporte entra al final de cada año y el retiro sale al inicio. La edad final es el límite del horizonte: si financias hasta los 95, el último retiro se hace a los 94. Los montos mensuales se convierten a cifras anuales; el gasto se multiplica por 12 y el aporte usa su cuota equivalente, porque cada cuota rinde durante el año.</p>
+      <p>Las tasas son efectivas anuales y nominales, es decir, incluyen la inflación. Puedes usar pesos o dólares, siempre que sea la misma moneda en todas las casillas.</p></details>
+    </section>
+  </div>
+</main></div>
+<footer class="fin"><div class="w"><p>El cálculo es el mismo de la plantilla en Excel. Inspirado en <i>Morir con cero</i>, de Bill Perkins, y adaptado a supuestos colombianos.</p><p>Contenido educativo, no constituye recomendación de inversión.</p></div></footer>
+<script>{const b=document.getElementById('menu'),n=document.getElementById('nav');
+const abrir=v=>{n.classList.toggle('abierto',v);b.setAttribute('aria-expanded',v);b.textContent=v?'Cerrar':'Menú'};
+b.addEventListener('click',()=>abrir(!n.classList.contains('abierto')));
+n.addEventListener('click',e=>{if(e.target.tagName==='A')abrir(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')abrir(false)})}</script><script>
+"use strict";
+const $ = id => document.getElementById(id);
+const nf0 = new Intl.NumberFormat('es-CO',{maximumFractionDigits:0});
+const nf1 = new Intl.NumberFormat('es-CO',{minimumFractionDigits:1,maximumFractionDigits:1});
+const EJEMPLO = {edadActual:35,edadRetiro:60,edadFin:95,gastos:10000000,otras:0,
+                 inicial:100000000,aporte:1500000,inflacion:4,rendAcum:10,rendRet:7,crecAporte:4,atar:true};
+const DINERO = ['gastos','otras','inicial','aporte'];
+const ENTEROS = ['edadActual','edadRetiro','edadFin'];
+const TASAS   = ['inflacion','rendAcum','rendRet','crecAporte'];
+
+/* ---------- lectura y formato de campos ---------- */
+const limpiar = s => String(s).replace(/[^\d]/g,'');
+function leerDinero(id){const raw=String($(id).value);const v=limpiar(raw);if(v==='')return NaN;const n=Number(v);return /-/.test(raw)?-n:n;}
+function pintarDinero(id){const v=leerDinero(id);$(id).value=Number.isFinite(v)?nf0.format(v):'';}
+function leerEntero(id){const v=$(id).value.trim();if(v==='')return NaN;const n=Number(v);return Number.isFinite(n)?n:NaN;}
+function leerTasa(id){return Number($(id).value)/100;}
+
+function datos(){
+  const d={};
+  DINERO.forEach(k=>d[k]=leerDinero(k));
+  ENTEROS.forEach(k=>d[k]=leerEntero(k));
+  TASAS.forEach(k=>d[k]=leerTasa(k));
+  d.edadOtras=d.edadRetiro; // las otras fuentes empiezan el día del retiro
+  // los campos se escriben al mes; el modelo es anual
+  d.gastos=d.gastos*12; d.otras=d.otras*12;
+  const fm = d.rendAcum===0 ? 1/12 : (Math.pow(1+d.rendAcum,1/12)-1)/d.rendAcum; // cuota mensual equivalente por peso anual
+  d.aporte=d.aporte/fm;
+  return d;
+}
+
+/* ---------- el modelo ---------- */
+function grad(A1,n,g,i){ // valor presente de un gradiente geométrico creciente, anticipado
+  if(!(n>=1)) return 0;
+  return (i===g) ? A1*n : A1*(1-Math.pow((1+g)/(1+i),n))/(i-g)*(1+i);
+}
+function futuroAporte(n,ra,cr){ // factor de valor futuro de una anualidad creciente vencida
+  return (ra===cr) ? n*Math.pow(1+ra,n-1) : (Math.pow(1+ra,n)-Math.pow(1+cr,n))/(ra-cr);
+}
+
+function validar(d){
+  const vacios = [...DINERO,...ENTEROS].some(k=>!Number.isFinite(d[k]));
+  if(vacios) return 'Faltan datos: todas las casillas del bloque 1 deben tener un número.';
+  if([...DINERO,...ENTEROS].some(k=>d[k]<0)) return 'Las edades y los montos no pueden ser negativos.';
+  if(ENTEROS.some(k=>d[k]>120)) return 'Ninguna edad puede superar los 120 años.';
+  if(ENTEROS.some(k=>d[k]!==Math.trunc(d[k]))) return 'Las edades deben ser números enteros: el modelo avanza por años completos.';
+  if(d.edadRetiro<=d.edadActual) return 'La edad de retiro debe ser mayor que la edad actual.';
+  if(d.edadFin<=d.edadRetiro) return 'La edad hasta la que quieres financiar el retiro debe ser mayor que la edad de retiro.';
+  if(d.edadFin-d.edadActual>120) return 'El horizonte total ('+(d.edadFin-d.edadActual)+' años) supera los 120 que admite el modelo.';
+  return '';
+}
+
+function calcular(d){
+  const n1=d.edadRetiro-d.edadActual, n2=d.edadFin-d.edadRetiro;
+  const m=Math.max(0,Math.min(n2,d.edadOtras-d.edadRetiro));
+  const neto=Math.max(0,d.gastos-d.otras), tope=Math.min(d.gastos,d.otras);
+  const A1=neto*Math.pow(1+d.inflacion,n1);
+  const numero = grad(A1,n2,d.inflacion,d.rendRet)
+               + grad(tope*Math.pow(1+d.inflacion,n1),m,d.inflacion,d.rendRet);
+  const factor = futuroAporte(n1,d.rendAcum,d.crecAporte);
+  const portafolio = d.inicial*Math.pow(1+d.rendAcum,n1) + d.aporte*factor;
+  const requerido = Math.max(0,(numero - d.inicial*Math.pow(1+d.rendAcum,n1))/factor);
+  const mensual = d.rendAcum===0 ? requerido/12
+                : requerido*(Math.pow(1+d.rendAcum,1/12)-1)/d.rendAcum;
+  // el inverso: con el portafolio que vas a tener, qué gasto anual (en dinero de hoy) se agota justo al final
+  const F2=grad(1,n2,d.inflacion,d.rendRet), Fm=grad(1,m,d.inflacion,d.rendRet);
+  const infla=Math.pow(1+d.inflacion,n1);
+  let gastoSost = F2>0 ? d.otras+(portafolio/infla-d.otras*Fm)/F2 : 0;
+  if(gastoSost<d.otras) gastoSost = Fm>0 ? portafolio/(infla*Fm) : 0;
+  gastoSost = Math.max(0,gastoSost);
+
+  const filas=[]; let H=0, edadAgota=null;
+  for(let a=1;a<=n1+n2;a++){
+    const edad=d.edadActual+a-1;
+    const saldo = a===1 ? d.inicial : H;
+    const ap = a<=n1 ? d.aporte*Math.pow(1+d.crecAporte,a-1) : 0;
+    const nec = a<=n1 ? 0 : A1*Math.pow(1+d.inflacion,a-n1-1)
+                            + (edad<d.edadOtras ? tope*Math.pow(1+d.inflacion,a-1) : 0);
+    const ret = a<=n1 ? 0 : Math.max(0,Math.min(saldo,nec));
+    const rend = a<=n1 ? saldo*d.rendAcum : (saldo-ret)*d.rendRet;
+    H = saldo+ap-ret+rend;
+    const falta = nec-ret;
+    const insuf = a>n1 && falta>Math.max(1,(ret+falta)*0.0001);
+    if(insuf && edadAgota===null) edadAgota=edad;
+    filas.push({a,edad,fase:a<=n1?'Acumulación':(insuf?'Insuficiente':'Retiro'),
+                ap, ret, saldoFinal:H});
+  }
+  const tol=Math.max(1,Math.abs(numero)*1e-5);
+  const estado = portafolio < numero-tol ? 'falta' : (portafolio > numero+tol ? 'sobra' : 'justo');
+  return {n1,n2,m,numero,hoy:numero/Math.pow(1+d.inflacion,n1),portafolio,requerido,mensual,gastoSost,
+          filas,edadAgota,estado,sobrante:filas.length?filas[filas.length-1].saldoFinal:0};
+}
+
+/* ---------- gráfico ---------- */
+function unidad(max){
+  if(max>=1e9) return {d:1e9,t:'miles de millones'};
+  if(max>=1e6) return {d:1e6,t:'millones'};
+  if(max>=1e3) return {d:1e3,t:'miles'};
+  return {d:1,t:''};
+}
+function ticks(max){
+  if(!(max>0)) return [0,1];
+  const bruto=max/4, exp=Math.pow(10,Math.floor(Math.log10(bruto)));
+  const paso=[1,2,2.5,5,10].find(p=>p*exp>=bruto)*exp;
+  const out=[]; for(let v=0;v<=max+paso*0.001;v+=paso) out.push(v);
+  if(out[out.length-1]<max) out.push(out[out.length-1]+paso);
+  return out;
+}
+let PUNTOS=[],ANCHO=760;
+function dibujar(d,R){
+  const chico=$('lienzo').clientWidth<520; ANCHO=chico?340:760;
+  const W=ANCHO,Hh=chico?290:380,mL=chico?34:64,mR=chico?10:96,mT=26,mB=42;
+  $('svg').setAttribute('viewBox','0 0 '+W+' '+Hh);
+  const px=W-mL-mR, py=Hh-mT-mB;
+  const f=R.filas;
+  const maxV=Math.max(1,...f.map(r=>r.saldoFinal));
+  const tk=ticks(maxV), top=tk[tk.length-1];
+  const u=unidad(top);
+  const e0=f[0].edad, e1=f[f.length-1].edad;
+  const X=e=>mL+(e1===e0?0:(e-e0)/(e1-e0))*px;
+  const Y=v=>mT+py-(v/top)*py;
+  const ruta=k=>f.map((r,i)=>(i?'L':'M')+X(r.edad).toFixed(1)+' '+Y(r[k]).toFixed(1)).join(' ');
+
+  let s='';
+  // zona de retiro
+  const xr=X(d.edadRetiro);
+  s+=`<rect x="${xr.toFixed(1)}" y="${mT}" width="${(mL+px-xr).toFixed(1)}" height="${py}" fill="var(--zona)"/>`;
+  // rejilla y eje vertical
+  tk.forEach(v=>{
+    const y=Y(v).toFixed(1);
+    s+=`<line x1="${mL}" y1="${y}" x2="${mL+px}" y2="${y}" stroke="var(--linea)" stroke-width="1"/>`;
+    s+=`<text x="${mL-9}" y="${y}" text-anchor="end" dominant-baseline="middle" font-size="11" fill="var(--tenue)" font-family="var(--mono)">${nf1.format(v/u.d)}</text>`;
+  });
+  if(u.t) s+=`<text x="${mL+2}" y="${mT-9}" text-anchor="start" font-size="10.5" fill="var(--tenue)" letter-spacing=".04em">${u.t}</text>`;
+  // eje de edades
+  const pasoE = (e1-e0)>(chico?28:60)?10:((e1-e0)>28?5:(chico?5:2));
+  for(let e=Math.ceil(e0/pasoE)*pasoE;e<=e1;e+=pasoE){
+    s+=`<text x="${X(e).toFixed(1)}" y="${mT+py+20}" text-anchor="middle" font-size="11" fill="var(--tenue)" font-family="var(--mono)">${e}</text>`;
+  }
+  s+=`<line x1="${mL}" y1="${mT+py}" x2="${mL+px}" y2="${mT+py}" stroke="var(--tenue)" stroke-width="1"/>`;
+  s+=`<text x="${mL+px/2}" y="${mT+py+38}" text-anchor="middle" font-size="11" fill="var(--tenue)" letter-spacing=".04em">Edad</text>`;
+  // marca del retiro
+  s+=`<line x1="${xr.toFixed(1)}" y1="${mT}" x2="${xr.toFixed(1)}" y2="${mT+py}" stroke="var(--tenue)" stroke-width="1" stroke-dasharray="3 3"/>`;
+  s+=`<text x="${(xr+6).toFixed(1)}" y="${mT+11}" font-size="11" fill="var(--tenue)">se retira a los ${d.edadRetiro}</text>`;
+  // serie
+  s+=`<path d="${ruta('saldoFinal')}" fill="none" stroke="var(--s1)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+
+  PUNTOS=f.map(r=>({x:X(r.edad),yn:Y(r.saldoFinal),r}));
+  s+=`<g id="cruz" style="display:none"><line id="cruz-l" y1="${mT}" y2="${mT+py}" stroke="var(--tenue)" stroke-width="1"/>`
+   + `<circle id="cruz-n" r="4.5" fill="var(--s1)" stroke="var(--papel)" stroke-width="2"/></g>`;
+  s+=`<rect id="captura-zona" x="${mL}" y="${mT}" width="${px}" height="${py}" fill="transparent" style="cursor:crosshair"/>`;
+  $('svg').innerHTML='<title id="svg-tit">Saldo de tu dinero por edad</title>'+s;
+  conectarGlobo();
+}
+
+function conectarGlobo(){
+  const zona=$('captura-zona'), svg=$('svg'), globo=$('globo'), cruz=$('cruz');
+  if(!zona) return;
+  const mover=ev=>{
+    const caja=svg.getBoundingClientRect();
+    const esc=ANCHO/caja.width;
+    const x=(ev.clientX-caja.left)*esc;
+    let mejor=PUNTOS[0];
+    for(const p of PUNTOS) if(Math.abs(p.x-x)<Math.abs(mejor.x-x)) mejor=p;
+    cruz.style.display='';
+    $('cruz-l').setAttribute('x1',mejor.x); $('cruz-l').setAttribute('x2',mejor.x);
+    $('cruz-n').setAttribute('cx',mejor.x); $('cruz-n').setAttribute('cy',mejor.yn);
+    globo.hidden=false;
+    globo.innerHTML='<div class="e"></div>'
+      +'<div class="r"><span>Saldo final</span><b class="n1"></b></div>'
+      +'<div class="r"><span>Aporte del año</span><b class="n2"></b></div>'
+      +'<div class="r"><span>Retiro del año</span><b class="n3"></b></div>';
+    globo.querySelector('.e').textContent=mejor.r.edad+' años · '+mejor.r.fase;
+    globo.querySelector('.n1').textContent=nf0.format(Math.round(mejor.r.saldoFinal));
+    globo.querySelector('.n2').textContent=nf0.format(Math.round(mejor.r.ap));
+    globo.querySelector('.n3').textContent=nf0.format(Math.round(mejor.r.ret));
+    globo.style.left=Math.max(92,Math.min(caja.width-92,mejor.x/esc))+'px';
+    globo.style.top=(mejor.yn/esc)+'px';
+  };
+  zona.addEventListener('pointermove',mover);
+  zona.addEventListener('pointerdown',mover);
+  zona.addEventListener('pointerleave',()=>{globo.hidden=true;cruz.style.display='none';});
+}
+
+/* ---------- render ---------- */
+function render(){
+  TASAS.forEach(k=>$('v-'+k).textContent=nf1.format(Number($(k).value))+'%');
+  const d=datos();
+  const malo=validar(d);
+  const ids=['r-numero','r-hoy','r-portafolio','r-requerido','r-mensual','r-agota'];
+  if(malo){
+    $('aviso').hidden=false; $('aviso').textContent='Aviso: '+malo;
+    ids.forEach(i=>$(i).textContent='—');
+    $('estado').className='estado ajuste'; $('estado-txt').textContent='Corrige el aviso de arriba para ver el resultado.';
+    $('btn-calibrar').hidden=true; $('svg').innerHTML=''; $('lectura').textContent='';
+    $('tabla').tBodies[0].innerHTML=''; return;
+  }
+  $('aviso').hidden=true;
+  const R=calcular(d);
+  $('r-numero').textContent=nf0.format(Math.round(R.numero));
+  $('r-hoy').textContent=nf0.format(Math.round(R.hoy));
+  $('r-portafolio').textContent=nf0.format(Math.round(R.portafolio));
+  $('r-requerido').textContent=nf0.format(Math.round(R.requerido));
+  $('r-mensual').textContent=nf0.format(Math.round(R.mensual));
+  const sinFondos=R.edadAgota===null;
+  $('r-agota').textContent=sinFondos?'Sin faltantes significativos':R.edadAgota+' años';
+  $('r-agota').className='v cifra'+(sinFondos?' texto':'');
+
+  $('nota-edad').textContent='retiros desde los '+d.edadRetiro+' hasta los '+(d.edadFin-1);
+
+  const req=nf0.format(Math.round(R.mensual));
+  const sost=nf0.format(Math.round(R.gastoSost/12));
+  const apm=nf0.format(Math.round(leerDinero('aporte')));
+  if(R.numero<=0){
+    $('estado').className='estado';
+    $('estado-txt').innerHTML='Con esas otras fuentes de ingreso el portafolio no tiene nada que cubrir: el capital objetivo es cero. Lo que ahorres queda como margen, no como necesidad.';
+    $('btn-calibrar').hidden=true;
+  }else if(R.estado==='justo'){
+    $('estado').className='estado';
+    $('estado-txt').innerHTML='<strong>Va justo.</strong> Con tu aporte el portafolio llega exactamente al capital objetivo y el saldo del último año queda en cero, salvo el redondeo.';
+    $('btn-calibrar').hidden=true;
+  }else if(R.estado==='falta'){
+    $('estado').className='estado ajuste';
+    $('estado-txt').innerHTML='<strong>Te falta.</strong> Con un aporte inicial de <b>'+apm+'</b> al mes, '
+      +(R.edadAgota!==null?('desde los <b>'+R.edadAgota+'</b> años el ahorro solo cubre parte del gasto previsto'):'el ahorro no alcanza a cubrir todo el retiro')
+      +'. Tienes dos salidas:<ul class="salidas"><li>Subir el aporte inicial a <b>'+req+'</b> al mes</li><li>O ajustar el gasto a <b>'+sost+'</b> al mes, a precios de hoy</li></ul>';
+    $('btn-calibrar').hidden=false;
+  }else{
+    $('estado').className='estado';
+    $('estado-txt').innerHTML='<strong>Te sobra.</strong> Con un aporte inicial de <b>'+apm+'</b> al mes, al final del horizonte quedarían <b>'+nf0.format(Math.round(R.sobrante))
+      +'</b> en pesos de ese momento, en lugar de cero.<ul class="salidas"><li>Te basta con un aporte inicial de <b>'+req+'</b> al mes</li><li>O puedes mantener tu aporte y gastar hasta <b>'+sost+'</b> al mes, a precios de hoy</li></ul>';
+    $('btn-calibrar').hidden=false;
+  }
+  $('btn-calibrar').dataset.v=Math.round(R.mensual);
+
+  dibujar(d,R);
+  $('lectura').textContent='Si tu ahorro es el justo, la línea termina en cero el último año. '
+    +'Si termina por encima, te sobraría dinero. Si llega a cero antes, no alcanzaría para todo el retiro.';
+
+  const f=R.filas, quiero=new Set([0,R.n1,f.length-1]);
+  if(R.edadAgota!==null) quiero.add(R.edadAgota-d.edadActual);
+  for(let i=0;i<f.length;i+=5) quiero.add(i);
+  const fs=[...quiero].filter(i=>i>=0&&i<f.length).sort((a,b)=>a-b);
+  $('tabla').tBodies[0].innerHTML=fs.map(i=>{const r=f[i];
+    return '<tr><td>'+r.edad+'</td><td>'+r.fase+'</td><td>'+nf0.format(Math.round(r.ap))
+      +'</td><td>'+nf0.format(Math.round(r.ret))+'</td><td>'+nf0.format(Math.round(r.saldoFinal))+'</td></tr>';}).join('');
+}
+
+/* ---------- eventos ---------- */
+function atarAporte(){ if($('atar').checked){ $('crecAporte').value=$('inflacion').value; } }
+[...DINERO,...ENTEROS,...TASAS].forEach(k=>{
+  $(k).addEventListener('input',()=>{ if(k==='inflacion') atarAporte(); if(k==='crecAporte') $('atar').checked=false; render(); });
+});
+DINERO.forEach(k=>{ $(k).addEventListener('blur',()=>{pintarDinero(k);}); });
+$('atar').addEventListener('change',()=>{ $('crecAporte').disabled=false; atarAporte(); render(); });
+$('btn-calibrar').addEventListener('click',()=>{ $('aporte').value=nf0.format(Number($('btn-calibrar').dataset.v)); render(); });
+$('btn-reiniciar').addEventListener('click',()=>{
+  Object.entries(EJEMPLO).forEach(([k,v])=>{ if(k==='atar') $(k).checked=v; else $(k).value=v; });
+  DINERO.forEach(pintarDinero); render();
+});
+DINERO.forEach(pintarDinero);
+render();
+let anchoPrevio=innerWidth;window.addEventListener('resize',()=>{$('globo').hidden=true;if(innerWidth!==anchoPrevio){anchoPrevio=innerWidth;render();}});
+$('btn-ir').addEventListener('click',()=>{const el=$('edadActual');el.scrollIntoView({behavior:'smooth',block:'center'});el.focus({preventScroll:true});el.select();});
+
+</script></body></html>
