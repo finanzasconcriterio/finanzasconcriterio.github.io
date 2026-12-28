@@ -17,7 +17,7 @@ h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit
 .salto{position:absolute;left:-999px;top:8px;z-index:9;background:#fff;padding:12px 18px;border-radius:8px;font-weight:600}.salto:focus{left:12px}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--teja);outline-offset:4px;border-radius:4px}
 h1,h2,h3{text-wrap:balance;letter-spacing:-.028em}h2{font-size:clamp(1.9rem,3.5vw,2.8rem);line-height:1.1;font-weight:700}
 .w{width:min(1200px,100% - 40px);margin-inline:auto}.sec{padding-block:clamp(64px,8.5vw,116px)}
-.lk{display:inline-block;font-weight:600;color:var(--azul);padding-block:9px}.tab :focus-visible,.top nav :focus-visible,.top .marca:focus-visible,.cabeza :focus-visible,.fin :focus-visible{outline-color:var(--coral)}
+.lk{display:inline-block;font-weight:600;color:var(--azul);padding-block:9px}.tab :focus-visible,.cabeza :focus-visible,.fin :focus-visible{outline-color:var(--coral)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style><noscript><style>#menu{display:none!important}#nav{display:flex!important;flex-wrap:wrap;position:static!important}</style></noscript></head><body>
 <style>
@@ -187,8 +187,14 @@ button.calibrar,.reiniciar{min-height:44px;border-radius:8px;font-size:1rem}.not
 html{scroll-padding-top:110px}.grafico{top:92px}input{scroll-margin-top:120px}
 @media(max-width:600px){.barra{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:2px 8px;padding:8px 12px;border-radius:0 0 10px 10px;margin-inline:-10px}.barra span{font-size:.875rem}.barra b{font-size:.95rem;white-space:nowrap}.barra span{white-space:nowrap}.barra p{grid-column:1/-1;text-align:left;font-size:.875rem}}
 .lienzo{overflow:visible}.lienzo svg{min-width:0;touch-action:pan-y}.tasa .val{flex:none}.leyenda i{flex:none}@media(max-width:480px){.campo{flex-wrap:wrap}.campo label{flex:1 1 100%}.campo input{width:100%!important;text-align:left}}
+.guardar{margin-top:1rem}.guardar .calibrar{min-height:44px;font-size:1rem;padding:.5rem 1rem}.solo-imp{display:none}
+@media print{@page{margin:12mm}html,body,main{background:#fff!important}body{font-size:10.5pt;line-height:1.4}
+.top,.cabeza p,.cabeza a,.cabeza button,.fin,.barra,.guardar,.cierre,.salto,.reiniciar,details,#btn-calibrar,input[type=range],.fijo,.panel h2+p,.nota-tasas,.campo .nota,.lectura,#captura-zona,.globo{display:none!important}
+.cabeza{background:#fff;color:#142a6b}.cabeza .w{padding-block:0 4px;width:100%}h1{font-size:20pt}main{padding:0!important}.ancho{max-width:none;padding:0}.resultado{padding:12px 16px;margin-bottom:12px}.dos{display:grid!important;grid-template-columns:1fr 1fr!important}
+.columnas{display:grid;grid-template-columns:9fr 11fr;gap:12px}.panel,.grafico{padding:12px 14px}.campo{margin-top:4px}.campo label{font-size:9.5pt}input[type=text],input[type=number]{border:0!important;padding:0!important;width:7.5rem!important;background:none!important;font-size:10pt!important}.tasa{margin-top:4px}fieldset+fieldset{margin-top:10px;padding-top:8px}
+*{background-color:transparent!important}.estado.ajuste{background:#fff3ee!important}.ancho{zoom:.8}.panel{break-inside:auto!important}.dos .sub,.matiz{display:none}.dos .bloque:first-child .sub{display:block}.tarjeta{break-inside:avoid;border-color:#ccc}.solo-imp{display:block;font-size:8.5pt;margin-top:8px;color:#444}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
-<a class="salto" href="#contenido">Ir al contenido</a><header class="top"><div class="w"><a class="marca" href="index.html">Finanzas con Criterio</a><button id="menu" aria-expanded="false" aria-controls="nav">Menú</button><nav id="nav" aria-label="Principal"><a href="index.html">Inicio</a><a href="calculadora.html" aria-current="page">Calculadora de retiro</a><a href="index.html#clases">Clase Dominical</a><a href="videos.html">Videos</a><a href="index.html#sobre-mi">Sobre mí</a><a href="index.html#contacto">Contacto</a></nav></div></header>
+<a class="salto" href="#contenido">Ir al contenido</a><header class="top"><div class="w"><a class="marca" href="index.html">Finanzas con Criterio</a><button id="menu" aria-expanded="false" aria-controls="nav">Menú</button><nav id="nav" aria-label="Principal"><a href="index.html#clases">Clase Dominical</a><a href="videos.html">Videos</a><a href="recursos.html">Recursos</a><a href="calculadora.html" aria-current="page">Calculadora de retiro</a><a href="index.html#sobre-mi">Sobre mí</a><a href="index.html#contacto">Contacto</a></nav></div></header>
 <div class="cabeza" id="contenido"><div class="w"><h1>Calculadora de retiro</h1><p>Estima cuánto capital (el dinero total) necesitas para retirarte y cuánto ahorrar al mes para llegar. Abre con el ejemplo de Camila: cambia los datos por los tuyos y todo se recalcula mientras escribes. Lo que escribes no se guarda ni sale de tu equipo.</p>
 <div class="acc"><button class="btn" id="btn-ir" type="button">Probar con mis datos</button><a class="lk" style="color:#fff" href="https://criterioinversor.substack.com/p/cuanto-necesitas-para-retirarte" target="_blank" rel="noopener">Lee la clase completa y descarga el Excel</a></div></div></div>
 <div class="zona-calc"><main class="ancho">
@@ -218,6 +224,8 @@ html{scroll-padding-top:110px}.grafico{top:92px}input{scroll-margin-top:120px}
       <button class="calibrar" id="btn-calibrar" type="button" hidden>Probar este aporte</button>
     </div>
     <p class="matiz">Es una estimación con supuestos fijos: el mismo rendimiento todos los años, una inflación conocida (el aumento general de los precios) y una edad final que eliges tú. No garantiza que el dinero te alcance.</p>
+    <div class="guardar"><button class="calibrar" id="btn-imprimir" type="button">Imprimir o guardar en PDF</button></div>
+    <p class="solo-imp" id="pie-imp"></p>
   </section>
 
   <div class="columnas">
@@ -230,7 +238,7 @@ html{scroll-padding-top:110px}.grafico{top:92px}input{scroll-margin-top:120px}
 
     <section class="tarjeta panel">
       <h2>Tus datos</h2>
-      <p>La página abre con el caso de Camila: 35 años, $100 millones ahorrados, y quiere que su portafolio (sus ahorros e inversiones) le pague $10 millones al mes desde los 60 hasta los 95, sin contar su pensión. Reemplázalo por tus cifras.</p>
+      <p>La página abre con el caso de Camila: 35 años, $100 millones ahorrados, y quiere que su portafolio (sus ahorros e inversiones) le pague $10 millones al mes desde los 60 hasta los 95, sin contar su pensión. Reemplázalo por tus cifras. El ejemplo está en pesos colombianos; si prefieres otra moneda, úsala en todas las casillas.</p>
 
       <fieldset>
         <legend>1. Datos personales</legend>
@@ -246,6 +254,7 @@ html{scroll-padding-top:110px}.grafico{top:92px}input{scroll-margin-top:120px}
 
       <fieldset>
         <legend>2. Supuestos</legend>
+        <p class="nota-tasas" style="margin-top:.5rem">Son un escenario hipotético, no lo que se espera que ocurra. Prueba también con tasas más bajas.</p>
         <div class="tasa">
           <div class="fila"><label for="inflacion">Inflación anual esperada</label><span class="val" id="v-inflacion">4,0%</span></div>
           <input type="range" id="inflacion" min="0" max="15" step="0.1" value="4">
@@ -608,4 +617,7 @@ render();
 let anchoPrevio=innerWidth;window.addEventListener('resize',()=>{$('globo').hidden=true;if(innerWidth!==anchoPrevio){anchoPrevio=innerWidth;render();}});
 $('btn-ir').addEventListener('click',()=>{const el=$('edadActual');el.scrollIntoView({behavior:'smooth',block:'center'});el.focus({preventScroll:true});el.select();});
 
+
+$('btn-imprimir').addEventListener('click',()=>{window.print();});
+window.addEventListener('beforeprint',()=>{$('pie-imp').textContent='Resumen del '+new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'})+', hecho en finanzasconcriterio.github.io/calculadora.html. Escenario hipotético con los datos y supuestos de esta hoja. Contenido educativo, no constituye recomendación de inversión.';});
 </script></body></html>
