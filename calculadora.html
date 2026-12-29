@@ -129,6 +129,8 @@ input[type=range]{width:100%;margin:.35rem 0 0;accent-color:var(--acento);height
 details{margin-top:1rem;border-top:1px solid var(--linea);padding-top:.8rem}
 summary{cursor:pointer;font-size:.84rem;color:var(--tenue);font-weight:500}
 .tablawrap{overflow-x:auto;margin-top:.7rem}
+@media(max-width:350px){.barra>div>span{font-size:.86rem;letter-spacing:-.01em}}.barra .ancha{font-style:normal}@media(max-width:700px){.barra .ancha{display:none}}
+.desliza{display:none}@media(max-width:700px){.desliza{display:block;margin:.8rem 0 0;color:var(--tenue)}}@media print{.desliza{display:none!important}}
 table{border-collapse:collapse;font-size:.82rem;width:100%;min-width:30rem}
 th,td{text-align:right;padding:.32rem .55rem;border-bottom:1px solid var(--linea);white-space:nowrap}
 th{font-size:.74rem;letter-spacing:.04em;text-transform:uppercase;color:var(--tenue);font-weight:600}
@@ -218,13 +220,13 @@ html{scroll-padding-top:110px}.grafico{top:92px}input{scroll-margin-top:120px}
     </div>
     <div class="secundarios">
       <div><span class="k">Al retirarte, con lo que ya tienes y tu aporte</span><span class="v texto" id="r-portafolio">—</span><span class="futuro" id="r-portafolio-fut"></span></div>
-      <div><span class="k">¿Hasta qué edad alcanza el dinero?</span><span class="v texto" id="r-agota">—</span></div>
+      <div><span class="k">¿Hasta qué edad alcanzaría el dinero?</span><span class="v texto" id="r-agota">—</span></div>
     </div>
     <div class="estado" id="estado">
       <span class="txt" id="estado-txt">—</span>
       <button class="calibrar" id="btn-calibrar" type="button" hidden>Probar este aporte</button>
     </div>
-    <p class="matiz">Es una estimación con supuestos fijos: el mismo rendimiento todos los años, una inflación conocida (el aumento general de los precios) y una edad final que eliges tú. No garantiza que el dinero te alcance.</p>
+    <p class="matiz">Es una estimación con supuestos que eliges tú: un rendimiento constante en cada etapa, una inflación constante (el aumento general de los precios) y una edad final. No garantiza que el dinero te alcance.</p>
     <div class="guardar"><button class="calibrar" id="btn-imprimir" type="button">Imprimir o guardar en PDF</button></div>
     <p class="solo-imp" id="pie-imp"></p>
   </section>
@@ -233,7 +235,7 @@ html{scroll-padding-top:110px}.grafico{top:92px}input{scroll-margin-top:120px}
     <div class="barra" id="barra" role="group" aria-label="Resumen del resultado, en dinero de hoy">
       <div><span>Necesitas</span><b id="b-nec">—</b></div>
       <div><span>Tendrías</span><b id="b-ten">—</b></div>
-      <div><span id="b-ap-t">Aporte al mes</span><b id="b-ap">—</b></div>
+      <div><span id="b-ap-t">Aporte<i class="ancha"> mensual</i> necesario</span><b id="b-ap">—</b></div>
       <p id="b-nota">En dinero de hoy</p>
     </div>
 
@@ -246,11 +248,11 @@ html{scroll-padding-top:110px}.grafico{top:92px}input{scroll-margin-top:120px}
         <div class="campo"><label for="edadActual">Edad actual</label><input class="corta" type="number" id="edadActual" min="0" max="120" step="1" value="35"></div>
         <div class="campo"><label for="edadRetiro">Edad a la que te retiras</label><input class="corta" type="number" id="edadRetiro" min="0" max="120" step="1" value="60"></div>
         <div class="campo"><label for="edadFin">Edad hasta la que quieres financiar el retiro <span class="nota" id="nota-edad">el último retiro se hace un año antes</span></label><input class="corta" type="number" id="edadFin" min="0" max="120" step="1" value="95"></div>
-        <div class="campo"><label for="gastos">Gastos de vida mensuales <span class="nota">en dinero de hoy</span></label><input type="text" inputmode="numeric" id="gastos" value="10000000"></div>
-        <div class="campo"><label for="otras">Otros ingresos desde el retiro <span class="nota">al mes, en dinero de hoy y después de gastos, como arriendos. No incluyas la pensión: si la recibes, será un margen adicional.</span></label><input type="text" inputmode="numeric" id="otras" value="0"></div>
+        <div class="campo"><label for="gastos">Gastos de vida mensuales <span class="nota">en dinero de hoy</span></label><input type="text" inputmode="decimal" id="gastos" value="10000000"></div>
+        <div class="campo"><label for="otras">Otros ingresos desde el retiro <span class="nota">al mes, en dinero de hoy y después de gastos, como arriendos. No incluyas la pensión: si la recibes, será un margen adicional. El cálculo supone que estos ingresos suben con la inflación.</span></label><input type="text" inputmode="decimal" id="otras" value="0"></div>
         
-        <div class="campo"><label for="inicial">Lo que ya tienes ahorrado o invertido</label><input type="text" inputmode="numeric" id="inicial" value="100000000"></div>
-        <div class="campo"><label for="aporte">Lo que vas a ahorrar cada mes <span class="nota">el del primer año; después crece cada año</span></label><input type="text" inputmode="numeric" id="aporte" value="1500000"></div>
+        <div class="campo"><label for="inicial">Lo que ya tienes ahorrado o invertido</label><input type="text" inputmode="decimal" id="inicial" value="100000000"></div>
+        <div class="campo"><label for="aporte">Lo que vas a ahorrar cada mes <span class="nota">el del primer año; después crece cada año</span></label><input type="text" inputmode="decimal" id="aporte" value="1500000"></div>
       </fieldset>
 
       <fieldset>
@@ -273,7 +275,7 @@ html{scroll-padding-top:110px}.grafico{top:92px}input{scroll-margin-top:120px}
           <input type="range" id="crecAporte" min="0" max="15" step="0.1" value="4">
           <div class="fijo"><input type="checkbox" id="atar" checked><label for="atar">igual a la inflación</label></div>
         </div>
-        <p class="nota-tasas">El <b>rendimiento</b> es lo que gana tu dinero en un año. Escríbelo <b>después de comisiones</b> y <b>sin restar la inflación</b>, porque la calculadora ya la tiene en cuenta. Por ejemplo, si esperas ganar 11% y tu fondo cobra 1%, escribe 10%. Son supuestos tuyos, no proyecciones de esta página.</p>
+        <p class="nota-tasas">El <b>rendimiento</b> es lo que gana tu dinero en un año. Escríbelo <b>después de comisiones</b> y <b>sin restar la inflación</b>, porque la calculadora ya la tiene en cuenta. Por ejemplo, si esperas ganar 11% y tu fondo cobra 1%, el rendimiento después de comisiones es de cerca de 10%. Son supuestos tuyos, no proyecciones de esta página.</p>
         <button class="reiniciar" id="btn-reiniciar" type="button">Volver al ejemplo</button>
       </fieldset>
     </section>
@@ -290,12 +292,13 @@ html{scroll-padding-top:110px}.grafico{top:92px}input{scroll-margin-top:120px}
       <p class="lectura" id="lectura"></p>
       <details>
         <summary>Ver las cifras exactas y los datos del gráfico</summary>
+        <p class="desliza">Desliza las tablas hacia los lados para ver todas las columnas.</p>
         <div class="tablawrap"><table class="exactas"><thead><tr><th>Cifra exacta</th><th>En dinero de hoy</th><th id="x-anio">Al retirarte</th></tr></thead><tbody>
           <tr><td>Capital que necesitas</td><td id="x-hoy">—</td><td id="x-numero">—</td></tr>
           <tr><td>Lo que tendrías</td><td id="x-portafolio-hoy">—</td><td id="x-portafolio">—</td></tr>
           <tr><td>Aporte necesario al mes, primer año</td><td id="x-mensual">—</td><td></td></tr></tbody></table></div>
         <div class="tablawrap"><table id="tabla"><thead><tr><th>Edad</th><th>Fase</th><th>Aporte del año</th><th>Retiro del año</th><th>Saldo final</th><th>Saldo en dinero de hoy</th></tr></thead><tbody></tbody></table></div>
-        <p class="lectura" style="margin-top:.6rem">Aportes, retiros y saldo final van en pesos de cada año. Una fila cada cinco años, más el año del retiro, el último y, si lo hay, el primer año en que el portafolio no cubre todo el retiro.</p>
+        <p class="lectura" style="margin-top:.6rem">Aportes, retiros y saldo final van en dinero de cada año. Una fila cada cinco años, más el año del retiro, el último y, si lo hay, el primer año en que el portafolio no cubre todo el retiro.</p>
       </details>
     </section>
   </div>
@@ -303,7 +306,7 @@ html{scroll-padding-top:110px}.grafico{top:92px}input{scroll-margin-top:120px}
   <div class="cierre">
     <section class="tarjeta notas">
       <h3>Qué tener en cuenta</h3>
-      <p><b>Los rendimientos reales cambian cada año.</b> La calculadora usa siempre el mismo. Si los años malos llegan al comienzo del retiro, el dinero puede acabarse antes, aunque el promedio sea igual.</p>
+      <p><b>En la práctica, los rendimientos cambian cada año.</b> La calculadora usa uno constante mientras ahorras y otro durante el retiro. Si los años malos llegan al comienzo del retiro, el dinero puede acabarse antes, aunque el promedio sea igual.</p>
       <p><b>No incluye</b> gastos extraordinarios de salud, impuestos ni tu pensión.</p>
       <p><b>Prueba varios escenarios.</b> Cambia la inflación, el rendimiento o la edad final y observa cuánto se mueve el resultado. En el ejemplo de Camila, si el rendimiento mientras ahorra baja de 10% a 8%, el ahorro mensual que necesita sube de $3,58 a $5,01 millones.</p>
       <p>Sirve para tener una idea del orden de magnitud, no para reemplazar un plan. Si la decisión es importante, consúltala con un asesor.</p>
@@ -336,9 +339,20 @@ const ENTEROS = ['edadActual','edadRetiro','edadFin'];
 const TASAS   = ['inflacion','rendAcum','rendRet','crecAporte'];
 
 /* ---------- lectura y formato de campos ---------- */
-const limpiar = s => String(s).replace(/[^\d]/g,'');
-function leerDinero(id){const raw=String($(id).value);const v=limpiar(raw);if(v==='')return NaN;const n=Number(v);return /-/.test(raw)?-n:n;}
-function pintarDinero(id){const v=leerDinero(id);$(id).value=Number.isFinite(v)?nf0.format(v):'';}
+// acepta 1.500.000 · 1,500,000 · 1500000 · 1000,50 · 1000.50 · 1.000,50 · 1,000.50
+function aNumero(s){
+  let t=String(s).replace(/[\s$'’]/g,''); const neg=/^-/.test(t); t=t.replace(/^-/,'');
+  if(!/^[\d.,]*\d[\d.,]*$/.test(t)) return NaN;
+  const p=t.lastIndexOf('.'), c=t.lastIndexOf(','); let dec=-1;
+  if(p>=0&&c>=0){ dec=Math.max(p,c); if(t.split(t[dec]).length>2) return NaN; }
+  else if(p>=0||c>=0){ const i=Math.max(p,c), miles=/^[1-9]\d{0,2}([.,]\d{3})+$/.test(t); if(!miles){ if(t.split(t[i]).length>2) return NaN; dec=i; } }
+  const n=dec<0?Number(t.replace(/[.,]/g,'')):Number((t.slice(0,dec).replace(/[.,]/g,'')||'0')+'.'+(t.slice(dec+1)||'0'));
+  return neg?-n:n;
+}
+const nf2 = new Intl.NumberFormat('es-CO',{minimumFractionDigits:2,maximumFractionDigits:2});
+const leerDinero=id=>aNumero($(id).value);
+function pintarDinero(id){const v=leerDinero(id);if(Number.isFinite(v))$(id).value=(Number.isInteger(v)?nf0:nf2).format(v);}
+function soltarDinero(id){const v=leerDinero(id);if(Number.isFinite(v)){$(id).value=String(v).replace('.',',');$(id).select();}} // al editar, sin puntos de miles
 function leerEntero(id){const v=$(id).value.trim();if(v==='')return NaN;const n=Number(v);return Number.isFinite(n)?n:NaN;}
 function leerTasa(id){return Number($(id).value)/100;}
 
@@ -365,6 +379,7 @@ function futuroAporte(n,ra,cr){ // factor de valor futuro de una anualidad creci
 }
 
 function validar(d){
+  if(DINERO.some(k=>$(k).value.trim()!==''&&!Number.isFinite(leerDinero(k)))) return 'Hay un monto que no se entiende. Escribe solo números, por ejemplo 1.500.000 o 1000,50.';
   const vacios = [...DINERO,...ENTEROS].some(k=>!Number.isFinite(d[k]));
   if(vacios) return 'Faltan datos: todas las casillas del bloque 1 deben tener un número.';
   if([...DINERO,...ENTEROS].some(k=>d[k]<0)) return 'Las edades y los montos no pueden ser negativos.';
@@ -513,7 +528,8 @@ function conectarGlobo(){
 function fmt(v){
   const s=v<0?'-':''; v=Math.abs(v);
   if(v>=999500){const x=v/1e6, t=x.toLocaleString('es-CO',{maximumFractionDigits:x<9.995?2:(x<99.95?1:0)}); return s+'$'+t+(t==='1'?' millón':' millones');}
-  if(v>=1000) return s+'$'+nf0.format(Math.round(v/1000)*1000);
+  if(v>=100000) return s+'$'+nf0.format(Math.round(v/1000)*1000);
+  if(v>=10000) return s+'$'+nf0.format(Math.round(v/10)*10);
   return s+'$'+nf0.format(Math.round(v));
 }
 function proporcion(p,justo){ // cuánto es lo que tendrías frente a lo que necesitas
@@ -549,15 +565,15 @@ function render(){
   const infla=Math.pow(1+d.inflacion,R.n1), anio=new Date().getFullYear()+R.n1, anioFin=anio+R.n2;
   const exacto=v=>nf0.format(Math.round(v)), tendrias=R.portafolio/infla, sinMeta=R.numero<=0;
   $('r-hoy').textContent=fmt(R.hoy); $('r-mensual').textContent=fmt(R.mensual); $('r-requerido').textContent='$'+exacto(R.requerido);
-  $('r-numero').textContent=sinMeta?'':'Por la inflación, serán '+fmt(R.numero)+' en pesos de '+anio;
+  $('r-numero').textContent=sinMeta?'':'Por la inflación, serán '+fmt(R.numero)+' en dinero de '+anio;
   $('r-portafolio').textContent='Tendrías '+fmt(tendrias)+' de hoy'+(sinMeta||R.portafolio<=0?'':', '+proporcion(R.portafolio/R.numero,R.estado==='justo'));
-  $('r-portafolio-fut').textContent=fmt(R.portafolio)+' en pesos de '+anio;
-  $('x-anio').textContent='En pesos de '+anio; $('x-hoy').textContent=exacto(R.hoy); $('x-numero').textContent=exacto(R.numero);
+  $('r-portafolio-fut').textContent=fmt(R.portafolio)+' en dinero de '+anio;
+  $('x-anio').textContent='En dinero de '+anio; $('x-hoy').textContent=exacto(R.hoy); $('x-numero').textContent=exacto(R.numero);
   $('x-portafolio-hoy').textContent=exacto(tendrias); $('x-portafolio').textContent=exacto(R.portafolio); $('x-mensual').textContent=exacto(R.mensual);
   const sinFondos=R.edadAgota===null;
-  $('r-agota').textContent=sinFondos?'Te alcanza hasta los '+d.edadFin:'No alcanza desde los '+R.edadAgota+' años';
+  $('r-agota').textContent=sinFondos?'Con estos supuestos, hasta los '+d.edadFin+' años':'No alcanzaría desde los '+R.edadAgota+' años';
   $('b-nec').textContent=fmt(R.hoy); $('b-ten').textContent=fmt(tendrias); $('b-ap').textContent=fmt(R.mensual);
-  $('b-nota').textContent='En dinero de hoy. '+$('r-agota').textContent; $('barra').className='barra'+(sinFondos?'':' falta');
+  $('b-nota').textContent='En dinero de hoy. '+(sinFondos?'Alcanzaría hasta los '+d.edadFin+' años':$('r-agota').textContent); $('barra').className='barra'+(sinFondos?'':' falta');
 
   $('nota-edad').textContent='retiros desde los '+d.edadRetiro+' hasta los '+(d.edadFin-1);
 
@@ -570,7 +586,7 @@ function render(){
     $('btn-calibrar').hidden=true;
   }else if(R.estado==='justo'){
     $('estado').className='estado';
-    $('estado-txt').innerHTML='<strong>Va justo.</strong> Con tu aporte llegas al capital que necesitas y el dinero se termina al final del retiro.';
+    $('estado-txt').innerHTML='<strong>Va justo.</strong> Con tu aporte llegarías al capital que necesitas y el dinero se terminaría al final del retiro.';
     $('btn-calibrar').hidden=true;
   }else if(R.estado==='falta'){
     const tarde=edadQueAlcanza(d);
@@ -583,7 +599,7 @@ function render(){
   }else{
     $('estado').className='estado';
     $('estado-txt').innerHTML='<strong>Te sobra.</strong> Con un aporte inicial de <b>'+apm+'</b> al mes, al final del retiro te quedarían <b>'+fmt(R.sobrante/Math.pow(1+d.inflacion,R.n1+R.n2))
-      +'</b> en dinero de hoy.<span class="futuro">'+fmt(R.sobrante)+' en pesos de '+anioFin+'</span><ul class="salidas"><li>Te basta con un aporte inicial de <b>'+req+'</b> al mes</li><li>O puedes mantener tu aporte y gastar hasta <b>'+sost+'</b> al mes, en dinero de hoy</li></ul>';
+      +'</b> en dinero de hoy.<span class="futuro">'+fmt(R.sobrante)+' en dinero de '+anioFin+'</span><ul class="salidas"><li>Te basta con un aporte inicial de <b>'+req+'</b> al mes</li><li>O puedes mantener tu aporte y gastar hasta <b>'+sost+'</b> al mes, en dinero de hoy</li></ul>';
     $('btn-calibrar').hidden=false;
   }
   $('btn-calibrar').dataset.v=Math.round(R.mensual);
@@ -606,6 +622,7 @@ function atarAporte(){ if($('atar').checked){ $('crecAporte').value=$('inflacion
 [...DINERO,...ENTEROS,...TASAS].forEach(k=>{
   $(k).addEventListener('input',()=>{ if(k==='inflacion') atarAporte(); if(k==='crecAporte') $('atar').checked=false; render(); });
 });
+DINERO.forEach(k=>{ $(k).addEventListener('focus',()=>{soltarDinero(k);}); });
 DINERO.forEach(k=>{ $(k).addEventListener('blur',()=>{pintarDinero(k);}); });
 $('atar').addEventListener('change',()=>{ $('crecAporte').disabled=false; atarAporte(); render(); });
 $('btn-calibrar').addEventListener('click',()=>{ $('aporte').value=nf0.format(Number($('btn-calibrar').dataset.v)); render(); });
